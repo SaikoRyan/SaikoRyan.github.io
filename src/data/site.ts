@@ -1,7 +1,7 @@
 export const siteMeta = {
   title: "Ruihan Lin",
   description:
-    "Ruihan Lin is a postdoctoral researcher at the Big Data Institute, University of Oxford, collaborating with GSK on clinical trial research."
+    "Ruihan Lin is a postdoctoral researcher at Oxford's Big Data Institute and CeBAM, working on dynamic decision making and stochastic modelling."
 };
 
 export const profile = {
@@ -11,9 +11,9 @@ export const profile = {
   email: "rlinah@connect.ust.hk",
   photo: "/photo.jpg",
   bio: [
-    "I am a postdoctoral researcher at the Big Data Institute, University of Oxford, where I collaborate with GSK on clinical trial research. I received my PhD in Industrial Engineering and Decision Analytics from the Hong Kong University of Science and Technology under the supervision of Professor Jiheng Zhang. Before my PhD, I studied financial engineering at HKUST and worked on quantitative trading research.",
-    "My research focuses on dynamic decision making and stochastic modelling. I use queueing theory, stochastic control, optimisation and online learning to study how to allocate limited resources and update decisions as new information becomes available. My previous work includes resource allocation in AI systems with limited computing capacity or human review time, as well as dynamic pricing.",
-    "My current work focuses on dynamic site portfolio management for clinical trials. I study how trial teams can decide which sites to activate and when, and how to update those plans as enrolment data become available. I am also interested in AI-enabled clinical trial design and control."
+    "I am a postdoctoral researcher at the Big Data Institute, University of Oxford, and a member of the Oxford–GSK Centre for Biostatistics and AI in Medicine (CeBAM). I received my PhD in Industrial Engineering and Decision Analytics from the Hong Kong University of Science and Technology under the supervision of Professor Jiheng Zhang. Before my PhD, I studied financial engineering at HKUST and worked on quantitative trading research.",
+    "I work in operations research, with a focus on dynamic decision making and stochastic modelling. I use queueing theory, stochastic control, optimisation and online learning to study how to allocate limited resources and update decisions as new information becomes available. My previous work includes resource allocation in AI systems with limited computing capacity or human review time, as well as dynamic pricing.",
+    "At CeBAM, I work with GSK on dynamic site portfolio management for multi-site clinical trials. I use stochastic models and optimisation to study which sites to activate initially and whether, when and where to open additional sites as enrolment data become available. I am also interested in AI-enabled clinical trial design and control."
   ]
 };
 
