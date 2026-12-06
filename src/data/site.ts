@@ -28,7 +28,7 @@ export const education = [
     school: "Hong Kong University of Science and Technology",
     period: "2018 – 2022",
     degree: "B.Eng. in Financial Engineering, Minor in Mathematics",
-    details: ["MCGA: 3.9/4.3", "Dean's List (2020, 2022)"]
+    details: []
   }
 ];
 
