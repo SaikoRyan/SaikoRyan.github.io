@@ -41,7 +41,7 @@ import { education, papers, profile, siteMeta, teaching } from "../data/site";
             <a href={paper.href} target="_blank" rel="noopener">{paper.title}</a>
           </p>
           <p class="meta">{paper.authors}</p>
-          <p class="meta"><em>{paper.venue}</em></p>
+          {paper.venue && <p class="meta"><em>{paper.venue}</em></p>}
           <p>{paper.insight}</p>
         </article>
       ))}

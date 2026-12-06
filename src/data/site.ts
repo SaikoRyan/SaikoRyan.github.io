@@ -65,7 +65,7 @@ export const papers = [
     title:
       "Dynamic Pricing under Revenue-Based Financing: Global Stability versus Local Inefficiency",
     authors: "Ruihan Lin, Yunrui Ling, and Jiheng Zhang",
-    venue: "Major revision, Management Science",
+    venue: "",
     href: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6237799",
     insight:
       "Revenue-based financing distorts pricing locally but stabilizes the firm globally, unlike conventional debt."
