@@ -1,21 +1,19 @@
 export const siteMeta = {
   title: "Ruihan Lin",
   description:
-    "Ruihan Lin, Ph.D. from HKUST and incoming postdoctoral researcher at the University of Oxford."
+    "Ruihan Lin is a postdoctoral researcher at the Big Data Institute, University of Oxford, collaborating with GSK on clinical trial research."
 };
 
 export const profile = {
   name: "Ruihan Lin",
-  role: "Ph.D., HKUST",
-  institution: "Incoming Postdoctoral Researcher, University of Oxford",
-  department: "Industrial Engineering and Decision Analytics",
+  role: "Postdoctoral Researcher",
+  institution: "Big Data Institute, University of Oxford",
   email: "rlinah@connect.ust.hk",
   photo: "/photo.jpg",
-  advisor: "Jiheng Zhang",
   bio: [
-    "I received my Ph.D. in Industrial Engineering and Decision Analytics from the Hong Kong University of Science and Technology, advised by Jiheng Zhang. I will be joining the University of Oxford as a postdoctoral researcher.",
-    "I work on stochastic systems and dynamic decision making, using queueing, stochastic control, optimization, and online learning. Recent projects include large-scale LLM inference, human-AI workflows, and dynamic pricing.",
-    "Before the Ph.D., I studied financial engineering at HKUST and worked on quantitative trading research."
+    "I am a postdoctoral researcher at the Big Data Institute, University of Oxford, where I collaborate with GSK on clinical trial research. I received my PhD in Industrial Engineering and Decision Analytics from the Hong Kong University of Science and Technology under the supervision of Professor Jiheng Zhang. Before my PhD, I studied financial engineering at HKUST and worked on quantitative trading research.",
+    "My research focuses on dynamic decision making and stochastic modelling. I use queueing theory, stochastic control, optimisation and online learning to study how to allocate limited resources and update decisions as new information becomes available. My previous work includes resource allocation in AI systems with limited computing capacity or human review time, as well as dynamic pricing.",
+    "My current work focuses on dynamic site portfolio management for clinical trials. I study how trial teams can decide which sites to activate and when, and how to update those plans as enrolment data become available. I am also interested in AI-enabled clinical trial design and control."
   ]
 };
 
