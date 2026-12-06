@@ -76,7 +76,7 @@ export const papers = [
     title:
       "When Should AI Review Precede Human Approval of Agent-Generated Code?",
     authors: "Ruihan Lin and Jiheng Zhang",
-    venue: "Under review, M&SOM",
+    venue: "Major revision, M&SOM",
     href: "https://arxiv.org/abs/2603.13870",
     insight:
       "How much AI review to use is a staffing decision: the optimal intensity moves through phases as the bottleneck shifts."
