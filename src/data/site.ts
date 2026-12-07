@@ -8,7 +8,7 @@ export const profile = {
   name: "Ruihan Lin",
   role: "Postdoctoral Researcher",
   institution: "Big Data Institute, University of Oxford",
-  email: "rlinah@connect.ust.hk",
+  email: "ruihan.lin@bdi.ox.ac.uk",
   photo: "/photo.jpg",
   bio: [
     "I am a postdoctoral researcher at the Big Data Institute, University of Oxford, and a member of the Oxford–GSK Centre for Biostatistics and AI in Medicine (CeBAM). I received my PhD in Industrial Engineering and Decision Analytics from the Hong Kong University of Science and Technology under the supervision of Professor Jiheng Zhang. Before my PhD, I studied financial engineering at HKUST and worked on quantitative trading research.",
