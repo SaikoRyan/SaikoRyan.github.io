@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { education, papers, profile, siteMeta, teaching } from "../data/site";
+import { papers, profile, siteMeta, teaching } from "../data/site";
 ---
 
 <BaseLayout title={siteMeta.title} description={siteMeta.description}>
@@ -16,7 +16,6 @@ import { education, papers, profile, siteMeta, teaching } from "../data/site";
         <nav>
           <a href="#about">About</a>
           <a href="#papers">Papers</a>
-          <a href="#education">Education</a>
           <a href="#teaching">Teaching</a>
         </nav>
       </div>
@@ -51,22 +50,13 @@ import { education, papers, profile, siteMeta, teaching } from "../data/site";
       ))}
     </section>
 
-    <section id="education">
-      <h2>Education</h2>
-      {education.map((entry) => (
-        <p>
-          <strong>{entry.degree}</strong>, {entry.school}, {entry.period}.
-          {entry.details.length > 0 ? ` ${entry.details.join(". ")}.` : ""}
-        </p>
-      ))}
-    </section>
-
     <section id="teaching">
       <h2>Teaching</h2>
-      {teaching.map((entry) => (
+      <p>{teaching.summary}</p>
+      {teaching.courses.map((course) => (
         <p>
-          <strong>{entry.title}</strong>, {entry.organization}, {entry.period}.
-          {entry.details.length > 0 ? ` ${entry.details.join("; ")}.` : ""}
+          <strong>{course.code} {course.title}</strong>{" "}
+          <span class="meta">({course.level})</span>. {course.description}
         </p>
       ))}
     </section>

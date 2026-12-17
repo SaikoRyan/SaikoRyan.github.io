@@ -17,39 +17,33 @@ export const profile = {
   ]
 };
 
-export const education = [
-  {
-    school: "Hong Kong University of Science and Technology",
-    period: "2022 – 2026",
-    degree: "Ph.D. in Industrial Engineering and Decision Analytics",
-    details: ["Advisor: Prof. Jiheng Zhang"]
-  },
-  {
-    school: "Hong Kong University of Science and Technology",
-    period: "2018 – 2022",
-    degree: "B.Eng. in Financial Engineering, Minor in Mathematics",
-    details: []
-  }
-];
-
-export const teaching = [
-  {
-    title: "Teaching Assistant Coordinator",
-    organization: "Postgraduate Programs, HKUST",
-    period: "2023 – 2024",
-    details: []
-  },
-  {
-    title: "Teaching Assistant",
-    organization: "HKUST",
-    period: "2022 – 2025",
-    details: [
-      "Foundations of FinTech",
-      "Blockchain & Financial Technologies",
-      "Statistics for Engineers"
-    ]
-  }
-];
+export const teaching = {
+  summary:
+    "At HKUST I was a teaching assistant from 2022 to 2025 and coordinated the teaching assistants for the postgraduate programs in 2023–2024.",
+  courses: [
+    {
+      code: "MFIT5005",
+      title: "Foundations of FinTech",
+      level: "Postgraduate",
+      description:
+        "A survey of financial technology: peer-to-peer lending and crowdfunding, mobile payments, robo-advisors, cryptocurrencies, InsurTech and RegTech."
+    },
+    {
+      code: "EEMT5550",
+      title: "Blockchain and Financial Technologies",
+      level: "Postgraduate",
+      description:
+        "Blockchain from the protocol up: consensus mechanism design, cryptocurrencies, ERC-20 tokens and smart contract programming."
+    },
+    {
+      code: "IEDA2540",
+      title: "Statistics for Engineers",
+      level: "Undergraduate",
+      description:
+        "Estimation, hypothesis testing and linear regression, with hands-on data analysis in R or Python."
+    }
+  ]
+};
 
 export const papers = [
   {
