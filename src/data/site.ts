@@ -98,5 +98,14 @@ export const papers = [
     href: "",
     insight:
       "Matching bounds show what an expected-regret budget buys in tail protection under heavy-tailed rewards; Budget-Calibrated Robust Racing attains the optimal trade-off."
+  },
+  {
+    title:
+      "CORE-DRAFT: Cost-Reward Modeling for Draft Length Routing in Batched Speculative Decoding",
+    authors: "Zezhen Ding, Zean Han, Ruihan Lin, and Jiheng Zhang",
+    venue: "arXiv preprint",
+    href: "https://arxiv.org/abs/2612.06332",
+    insight:
+      "In large batches, draft length becomes a batch-level cost-reward choice; routing draft lengths by solving a fractional program raises throughput by 12–45% over fixed 16-token drafts."
   }
 ];
