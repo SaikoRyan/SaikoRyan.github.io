@@ -96,5 +96,13 @@ export const papers = [
     href: "https://arxiv.org/abs/2608.30944",
     insight:
       "A kernel-UCB method learns pricing and stocking jointly from censored sales, with minimax-optimal rates."
+  },
+  {
+    title: "The Price of Tail Safety in Heavy-tailed Bandits",
+    authors: "Zean Han, Ruihan Lin, Zezhen Ding, and Jiheng Zhang",
+    venue: "ICLR 2027",
+    href: "",
+    insight:
+      "Matching bounds show what an expected-regret budget buys in tail protection under heavy-tailed rewards; Budget-Calibrated Robust Racing attains the optimal trade-off."
   }
 ];

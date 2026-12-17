@@ -38,7 +38,11 @@ import { education, papers, profile, siteMeta, teaching } from "../data/site";
       {papers.map((paper) => (
         <article>
           <p>
-            <a href={paper.href} target="_blank" rel="noopener">{paper.title}</a>
+            {paper.href ? (
+              <a href={paper.href} target="_blank" rel="noopener">{paper.title}</a>
+            ) : (
+              paper.title
+            )}
           </p>
           <p class="meta">{paper.authors}</p>
           {paper.venue && <p class="meta"><em>{paper.venue}</em></p>}
