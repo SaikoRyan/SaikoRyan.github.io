@@ -92,7 +92,7 @@ export const papers = [
     title:
       "Nonparametric Contextual Pricing and Inventory Learning under Censored Demand",
     authors: "Zean Han, Jing Liang, Ruihan Lin, Zezhen Ding, and Jiheng Zhang",
-    venue: "arXiv preprint",
+    venue: "Accepted, ICLR 2027",
     href: "https://arxiv.org/abs/2608.30944",
     insight:
       "A kernel-UCB method learns pricing and stocking jointly from censored sales, with minimax-optimal rates."
