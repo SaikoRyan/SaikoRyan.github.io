@@ -1,0 +1,71 @@
+---
+import Layout from "../../layouts/DraftLayout.astro";
+import PaperTitle from "../../components/PaperTitle.astro";
+import { papers, profile, teaching } from "../../data/site";
+---
+<Layout fonts="family=Source+Serif+4:opsz,wght@8..60,400;8..60,600">
+  <div class="page">
+    <aside>
+      <img src="/photo.jpg" alt={`Portrait of ${profile.name}`} width="900" height="1200" />
+      <div>
+        <h1>{profile.name}</h1>
+        <p>{profile.role}<br />{profile.institution}</p>
+        <p><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+        <nav><a href="#about">About</a><a href="#papers">Papers</a><a href="#teaching">Teaching</a></nav>
+      </div>
+    </aside>
+    <main>
+      <section id="about" aria-label="About">{profile.bio.map((p) => <p>{p}</p>)}</section>
+      <section id="papers">
+        <h2>Selected papers</h2>
+        {papers.map((p) => (
+          <article>
+            <h3><PaperTitle paper={p} /></h3>
+            <p>{p.insight}</p>
+            <p class="meta">{p.authors}{p.venue && <>. <em>{p.venue}</em></>}</p>
+          </article>
+        ))}
+      </section>
+      <section id="teaching">
+        <h2>Teaching</h2>
+        <p>{teaching.summary}</p>
+        {teaching.courses.map((c) => (
+          <article><h3>{c.title}</h3><p>{c.description}</p><p class="meta">{c.code}, {c.level.toLowerCase()}</p></article>
+        ))}
+      </section>
+    </main>
+  </div>
+</Layout>
+<style is:inline>
+  :root { color-scheme: light; --ink: #1b1f24; --soft: #626a73; --blue: #14497e; }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 18px/1.6 "Source Serif 4", Georgia, serif; color: var(--ink); background: #fff; }
+  .page { width: min(100% - 48px, 1020px); margin-inline: auto; display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 80px; }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; }
+  h1, h2, h3 { font-weight: 600; line-height: 1.25; }
+  a { color: var(--blue); text-decoration-color: #a9bfd5; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  a:hover { text-decoration-color: currentColor; }
+  a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  aside { position: sticky; top: 0; align-self: start; padding-block: 72px 32px; font-size: 16px; line-height: 1.5; }
+  aside img { display: block; width: 100%; height: auto; margin-bottom: 24px; }
+  h1 { font-size: 32px; letter-spacing: -.01em; }
+  aside p { margin-top: 10px; overflow-wrap: anywhere; }
+  nav { display: grid; justify-items: start; gap: 6px; margin-top: 24px; }
+  main { padding-block: 64px 96px; }
+  section + section { margin-top: 64px; }
+  section > p + p { margin-top: 1em; }
+  h2 { font-size: 26px; margin-bottom: 24px; }
+  h3 { font-size: 19px; line-height: 1.35; margin-bottom: 4px; }
+  article + article, section > p + article { margin-top: 28px; }
+  .meta { color: var(--soft); font-size: 16px; margin-top: 4px; }
+  @media (max-width: 760px) {
+    .page { display: block; }
+    aside { position: static; padding-block: 32px 0; display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 20px; align-items: start; }
+    aside img { margin: 0; }
+    h1 { font-size: 28px; }
+    nav { display: flex; gap: 16px; margin-top: 12px; }
+    main { padding-block: 32px 64px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>

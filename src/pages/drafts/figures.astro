@@ -1,0 +1,115 @@
+---
+import Layout from "../../layouts/DraftLayout.astro";
+import PaperTitle from "../../components/PaperTitle.astro";
+import { papers, profile, teaching } from "../../data/site";
+import { lead } from "../../data/themes";
+const find = (s) => papers.find((p) => p.title.startsWith(s));
+const shown = [
+  { paper: find("Large-Scale LLM"), src: "/papers/llmqueue/comparison.png", w: 3529, h: 1728,
+    alt: "Line chart of revenue rate over time for five scheduling policies",
+    note: "Revenue rate over time against the optimum. The paper’s policy, in blue, settles closest to it." },
+  { paper: find("Dynamic Pricing"), src: "/papers/rbf/trajectories.png", w: 1958, h: 759,
+    alt: "Price paths under debt, revenue-based financing and equity",
+    note: "Price paths over a short and a long horizon. Under debt they drift up and spread; under revenue-based financing they stay almost flat." },
+  { paper: find("When Should AI"), src: "/papers/multiagent/thresholds.png", w: 1255, h: 449,
+    alt: "Judge and worker utilisation against human capacity for two classes of work",
+    note: "Where AI judges and AI workers spend their time as human review capacity grows." }
+];
+const rest = papers.filter((p) => !shown.some((s) => s.paper === p));
+---
+<Layout fonts="family=Schibsted+Grotesk:wght@400;500;700">
+  <header class="in">
+    <div class="top"><b>{profile.name}</b><nav><a href="#papers">Papers</a><a href="#about">About</a><a href="#teaching">Teaching</a></nav></div>
+    <div class="intro">
+      <img src="/photo.jpg" alt={`Portrait of ${profile.name}`} />
+      <div>
+        <h1>{lead}</h1>
+        <p>{profile.role}, {profile.institution}<br /><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="papers">
+      {shown.map(({ paper, src, w, h, alt, note }) => (
+        <article class="show"><div class="in">
+          <div>
+            <h2><PaperTitle paper={paper} /></h2>
+            <p>{paper.insight}</p>
+            <p class="meta">{paper.authors}{paper.venue && <><br /><b>{paper.venue}</b></>}</p>
+          </div>
+          <figure>
+            <div class="plate" tabindex="0" role="group" aria-label="Figure, scrolls sideways on small screens"><img src={src} width={w} height={h} alt={alt} loading="lazy" /></div>
+            <figcaption>{note}</figcaption>
+          </figure>
+        </div></article>
+      ))}
+      <div class="in rest">
+        {rest.map((p) => (
+          <article>
+            <h3><PaperTitle paper={p} /></h3>
+            <p>{p.insight}</p>
+            <p class="meta">{p.authors}{p.venue && <><br /><b>{p.venue}</b></>}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section id="about" class="in cols">
+      <h2>About</h2>
+      <div>{profile.bio.map((p) => <p>{p}</p>)}</div>
+    </section>
+    <section id="teaching" class="in cols">
+      <h2>Teaching</h2>
+      <div>
+        <p>{teaching.summary}</p>
+        {teaching.courses.map((c) => (
+          <p><b>{c.title}</b> <span class="meta">({c.code}, {c.level.toLowerCase()})</span><br />{c.description}</p>
+        ))}
+      </div>
+    </section>
+  </main>
+</Layout>
+<style is:inline>
+  :root { color-scheme: light; --ink: #111418; --soft: #5b636c; --blue: #1a56b0; }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 17px/1.55 "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: #fff; }
+  .in { width: min(100% - 48px, 1160px); margin-inline: auto; }
+  h1, h2, h3, p, figure { margin: 0; text-wrap: pretty; }
+  h1, h2, h3 { line-height: 1.2; font-weight: 700; }
+  a { color: var(--blue); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+  a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  h2 a, h3 a { color: inherit; text-decoration-color: #9aa5b1; }
+  h2 a:hover, h3 a:hover { color: var(--blue); }
+  .top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 24px; padding-block: 24px; }
+  nav { display: flex; gap: 24px; }
+  nav a { color: inherit; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  .intro { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 44px; align-items: center; padding-block: 36px 64px; }
+  .intro img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; }
+  h1 { font-size: clamp(28px, 3.5vw, 44px); line-height: 1.12; letter-spacing: -.02em; max-width: 22em; }
+  .intro p { margin-top: 24px; }
+  .show { background: #eaf0f8; padding-block: 64px; }
+  .show:nth-child(even) { background: #fff; }
+  .show .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: 56px; align-items: center; }
+  h2 { font-size: 26px; letter-spacing: -.01em; margin-bottom: 14px; }
+  .plate { background: #fff; padding: 16px; overflow-x: auto; }
+  .plate img { display: block; width: 100%; height: auto; }
+  figcaption { font-size: 15px; color: var(--soft); margin-top: 12px; }
+  .meta { color: var(--soft); font-size: 15px; margin-top: 12px; }
+  .meta b { color: var(--ink); font-weight: 500; }
+  .rest { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 56px; padding-block: 72px; }
+  h3 { font-size: 20px; line-height: 1.3; margin-bottom: 8px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 16px 56px; padding-block: 56px; border-top: 1px solid #d5dce4; }
+  .cols div { max-width: 66ch; }
+  .cols p + p { margin-top: 1em; }
+  @media (max-width: 800px) {
+    .show .in, .rest, .cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .show { padding-block: 44px; }
+    .intro { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 12px 44px; }
+    .intro img { width: 150px; }
+    .plate img { width: 620px; max-width: none; }
+    .cols { gap: 8px; padding-block: 44px; }
+    .rest { padding-block: 48px; gap: 36px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>

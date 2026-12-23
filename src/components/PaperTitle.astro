@@ -1,0 +1,6 @@
+---
+const { paper } = Astro.props;
+---
+{paper.href
+  ? <a href={paper.href} target="_blank" rel="noopener">{paper.title}</a>
+  : <span>{paper.title}</span>}
