@@ -1,0 +1,65 @@
+---
+// Small schematic drawings of each paper's idea. They are not data plots.
+const { name } = Astro.props;
+const range = (n) => Array.from({ length: n }, (_, i) => i);
+const line = (f, a, b, step = 3) => {
+  const xs = range(Math.floor((b - a) / step) + 1).map((i) => a + i * step);
+  return "M" + xs.map((x) => `${x} ${f(x).toFixed(1)}`).join("L");
+};
+const bell = (x) => 112 - 78 * Math.exp(-(((x - 88) / 36) ** 2));
+const heavy = (x) => 112 - 84 / (1 + ((x - 62) / 24) ** 2);
+const drafts = [[5, 5], [7, 3], [3, 2], [6, 6], [4, 1]];
+---
+<svg class="sketch" viewBox="0 0 200 140" aria-hidden="true">
+  {name === "queues" && (
+    <>
+      {[[30, 5, "a"], [84, 3, "b"]].map(([y, n, c]) => range(n).map((i) => <rect class={c} x={12 + i * 15} y={y} width="11" height="26" />))}
+      <path class="l" d="M92 43H112M62 97H112" /><path class="l" d="M107 38l5 5-5 5M107 92l5 5-5 5" />
+      {range(9).map((i) => <rect class={[0, 4, 5].includes(i) ? "a" : i === 8 ? "o" : "b"} x={122 + (i % 3) * 23} y={37 + Math.floor(i / 3) * 23} width="19" height="19" />)}
+      <text x="12" y="22">prefill</text><text x="12" y="126">decode</text><text x="122" y="28">GPUs</text>
+    </>
+  )}
+  {name === "paths" && (
+    <>
+      <path class="w" d="M16 82C70 78 120 66 184 18V96C120 88 70 86 16 82Z" />
+      <path class="r" d="M16 82C70 80 130 72 184 54" /><path class="k" d="M16 106H184" />
+      <path class="l" d="M16 14V122H188" />
+      <text x="24" y="66">debt</text><text x="24" y="100" class="under">revenue-based</text>
+    </>
+  )}
+  {name === "tent" && (
+    <>
+      <path class="f" d="M16 112L82 36H112L152 112Z" /><path class="k" d="M16 112L82 36H112L152 112H184" />
+      <path class="d" d="M82 36V112M112 36V112" /><path class="l" d="M16 14V112H188" />
+      <text x="54" y="26">AI review</text><text x="78" y="132">human capacity</text>
+    </>
+  )}
+  {name === "ellipse" && (
+    <>
+      <g transform="rotate(-28 100 84)"><ellipse class="f" cx="100" cy="84" rx="78" ry="26" /><path class="d" d="M100 52V116" /><path class="k" d="M100 84H166M158 77l8 7-8 7" /></g>
+      <circle class="dot" cx="100" cy="84" r="4" />
+      <text x="12" y="24">trust offline data</text><text x="12" y="37">along this axis</text>
+    </>
+  )}
+  {name === "censored" && (
+    <>
+      <path class="f" d={line(bell, 10, 118) + "V112H10Z"} /><path class="k" d={line(bell, 10, 118)} /><path class="d k2" d={line(bell, 118, 187)} />
+      <path class="r" d="M118 20V112" /><path class="l" d="M10 112H188" />
+      <text x="124" y="30">stock</text><text x="136" y="68">unseen</text><text x="10" y="132">sales</text>
+    </>
+  )}
+  {name === "tail" && (
+    <>
+      <path class="k" d={line(heavy, 10, 187)} /><path class="rf" d={line(heavy, 118, 187) + "V112H118Z"} />
+      <path class="r" d="M118 72V112" /><path class="l" d="M10 112H188" />
+      <text x="124" y="66">tail risk</text><text x="10" y="132">regret</text>
+    </>
+  )}
+  {name === "drafts" && (
+    <>
+      {drafts.map(([n, ok], r) => range(n).map((i) => <rect class={i < ok ? "a" : "o"} x={12 + i * 24} y={30 + r * 17} width="20" height="12" />))}
+      <text x="12" y="22">draft tokens per request</text>
+      <text x="12" y="130">kept</text><text x="58" y="130" class="mut">rejected</text>
+    </>
+  )}
+</svg>

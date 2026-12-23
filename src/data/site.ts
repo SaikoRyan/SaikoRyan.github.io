@@ -47,6 +47,7 @@ export const teaching = {
 
 export const papers = [
   {
+    sketch: "queues",
     title:
       "Large-Scale LLM Inference with Heterogeneous Workloads: Prefill-Decode Contention and Asymptotically Optimal Control",
     authors: "Ruihan Lin, Zean Han, Zezhen Ding, and Jiheng Zhang",
@@ -56,6 +57,7 @@ export const papers = [
       "Prefill and decode compete for the same GPUs; a fluid-LP gate-and-route policy is asymptotically optimal in the many-GPU limit."
   },
   {
+    sketch: "paths",
     title:
       "Dynamic Pricing under Revenue-Based Financing: Global Stability versus Local Inefficiency",
     authors: "Ruihan Lin, Yunrui Ling, and Jiheng Zhang",
@@ -65,6 +67,7 @@ export const papers = [
       "Revenue-based financing distorts pricing locally but stabilizes the firm globally, unlike conventional debt."
   },
   {
+    sketch: "tent",
     title:
       "When Should AI Review Precede Human Approval of Agent-Generated Code?",
     authors: "Ruihan Lin and Jiheng Zhang",
@@ -74,6 +77,7 @@ export const papers = [
       "How much AI review to use is a staffing decision: the optimal intensity moves through phases as the bottleneck shifts."
   },
   {
+    sketch: "ellipse",
     title:
       "Direction-Aware Offline-to-Online Learning in Linear Contextual Bandits",
     authors: "Zean Han, Ruihan Lin, Zezhen Ding, and Jiheng Zhang",
@@ -83,6 +87,7 @@ export const papers = [
       "Uses biased offline data only along directions where it provably helps, avoiding harm from model mismatch."
   },
   {
+    sketch: "censored",
     title:
       "Nonparametric Contextual Pricing and Inventory Learning under Censored Demand",
     authors: "Zean Han, Jing Liang, Ruihan Lin, Zezhen Ding, and Jiheng Zhang",
@@ -92,6 +97,7 @@ export const papers = [
       "A kernel-UCB method learns pricing and stocking jointly from censored sales, with minimax-optimal rates."
   },
   {
+    sketch: "tail",
     title: "The Price of Tail Safety in Heavy-tailed Bandits",
     authors: "Zean Han, Ruihan Lin, Zezhen Ding, and Jiheng Zhang",
     venue: "ICLR 2027",
@@ -100,6 +106,7 @@ export const papers = [
       "Matching bounds show what an expected-regret budget buys in tail protection under heavy-tailed rewards; Budget-Calibrated Robust Racing attains the optimal trade-off."
   },
   {
+    sketch: "drafts",
     title:
       "CORE-DRAFT: Cost-Reward Modeling for Draft Length Routing in Batched Speculative Decoding",
     authors: "Zezhen Ding, Zean Han, Ruihan Lin, and Jiheng Zhang",

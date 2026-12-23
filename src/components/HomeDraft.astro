@@ -1,0 +1,114 @@
+---
+import "@fontsource-variable/source-serif-4/opsz.css";
+import "@fontsource-variable/source-serif-4/opsz-italic.css";
+import PaperSketch from "./PaperSketch.astro";
+import { papers, profile, siteMeta, teaching } from "../data/site";
+const { look } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" /><title>{siteMeta.title}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class={look}>
+    <aside>
+      <img src="/photo.jpg" alt={`Portrait of ${profile.name}`} width="900" height="1200" />
+      <div>
+        <h1>{profile.name}</h1>
+        <p>{profile.role}<br />{profile.institution}</p>
+        <p><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+        <nav><a href="#about">About</a><a href="#papers">Papers</a><a href="#teaching">Teaching</a></nav>
+      </div>
+    </aside>
+    <main>
+      <section id="about" aria-label="About">{profile.bio.map((p) => <p>{p}</p>)}</section>
+      <section id="papers">
+        <h2>Selected Papers</h2>
+        {papers.map((p) => (
+          <article>
+            <PaperSketch name={p.sketch} />
+            <div>
+              <h3>{p.href ? <a href={p.href} target="_blank" rel="noopener">{p.title}</a> : p.title}</h3>
+              <p>{p.insight}</p>
+              <p class="meta">{p.authors}{p.venue && <><br /><em>{p.venue}</em></>}</p>
+            </div>
+          </article>
+        ))}
+      </section>
+      <section id="teaching">
+        <h2>Teaching</h2>
+        <p>{teaching.summary}</p>
+        <div class="courses">
+          {teaching.courses.map((c) => (
+            <div><h3>{c.title}</h3><p class="meta">{c.code}, {c.level.toLowerCase()}</p><p>{c.description}</p></div>
+          ))}
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
+<style is:inline>
+:root { color-scheme: light; --ink: #1b1f24; --soft: #5b646e; --navy: #103858; --blue: #14497e; --pale: #dce8f3; --red: #d2492f; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 18px/1.6 "Source Serif 4 Variable", Georgia, serif; color: var(--ink); background: #fff;
+  --side: 320px; --edge: max(0px, (100vw - 1240px) / 2);
+  display: grid; grid-template-columns: calc(var(--side) + var(--edge)) minmax(0, 1fr); }
+h1, h2, h3, p { margin: 0; text-wrap: pretty; }
+h1, h2, h3 { font-weight: 600; line-height: 1.25; }
+a { color: var(--blue); text-decoration-color: #a9bfd5; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+aside { position: sticky; top: 0; align-self: start; height: 100vh; padding-left: var(--edge); font-size: 16px; line-height: 1.5; }
+aside img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1.05; object-fit: cover; object-position: 50% 30%; }
+aside div { padding: 0 32px 32px; }
+h1 { font-size: 34px; letter-spacing: -.01em; }
+aside p { margin-top: 10px; overflow-wrap: anywhere; }
+nav { display: grid; justify-items: start; gap: 6px; margin-top: 24px; }
+.panel aside { background: var(--navy); color: #d5e1ec; }
+.panel aside a, .panel h1 { color: #fff; }
+.panel aside a { text-decoration-color: #6d8ca8; }
+.panel aside img { -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
+@media (min-width: 1241px) { .panel aside img { --m: linear-gradient(#000 72%, transparent), linear-gradient(to right, transparent, #000 20%); -webkit-mask-image: var(--m); mask-image: var(--m); -webkit-mask-composite: source-in; mask-composite: intersect; } }
+.panel aside div { position: relative; margin-top: -20px; }
+.light aside div { padding-top: 24px; padding-right: 0; }
+.light aside img { width: calc(100% - 32px); margin: 64px 0 0 32px; aspect-ratio: 4 / 5; }
+main { padding: 64px 48px 96px 72px; max-width: 920px; }
+section + section { margin-top: 72px; }
+section > p + p { margin-top: 1em; }
+h2 { font-size: 30px; letter-spacing: -.01em; color: var(--navy); margin-bottom: 28px; }
+h3 { font-size: 19px; line-height: 1.35; margin-bottom: 4px; }
+article { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 32px; align-items: start; }
+article + article { margin-top: 40px; }
+.meta { color: var(--soft); font-size: 16px; line-height: 1.5; margin-top: 6px; }
+.meta em { color: var(--navy); }
+.courses { display: grid; gap: 28px; margin-top: 28px; }
+.courses .meta { margin: 0 0 4px; }
+.sketch { display: block; width: 100%; height: auto; background: #f1f6fa; }
+.sketch text { font: 13.5px "Source Serif 4 Variable", Georgia, serif; fill: var(--ink); }
+.sketch .mut { fill: var(--soft); }
+.sketch path { fill: none; stroke: var(--navy); stroke-width: 1.2; }
+.sketch .a { fill: var(--navy); } .sketch .b { fill: #8fb2d0; } .sketch .o { fill: #fff; stroke: #8fb2d0; }
+.sketch .f { fill: var(--pale); stroke: none; } .sketch .k { stroke-width: 2.4; }
+.sketch .d { stroke-dasharray: 3 4; stroke: #6f8da8; } .sketch .r { stroke: var(--red); stroke-width: 2.2; }
+.sketch .w, .sketch .rf { fill: #f6d3ca; stroke: none; } .sketch .dot { fill: var(--navy); }
+@media (max-height: 640px) { aside { position: static; height: auto; min-height: 100vh; } .panel { background: linear-gradient(to right, var(--navy) calc(var(--side) + var(--edge)), #fff 0); } }
+@media (max-width: 960px) { body { --side: 260px; } main { padding: 48px 32px 72px 40px; } aside div { padding-inline: 24px; } article { grid-template-columns: 150px minmax(0, 1fr); gap: 24px; } }
+@media (max-width: 760px) {
+  body, .panel { display: block; background: #fff; }
+  aside { position: static; height: auto; min-height: 0; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 20px; padding: 24px; align-items: start; }
+  aside img, .light aside img { width: 100%; margin: 0; aspect-ratio: 3 / 4; }
+  .panel aside img { -webkit-mask-image: none; mask-image: none; }
+  .panel aside div, .light aside div { margin: 0; padding: 0; }
+  h1 { font-size: 28px; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 12px; }
+  main { padding: 32px 24px 64px; }
+  .light main { padding-top: 8px; }
+  section + section { margin-top: 56px; }
+  article { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .sketch { width: 220px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
