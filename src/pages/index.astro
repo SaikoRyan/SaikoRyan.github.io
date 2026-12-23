@@ -4,61 +4,37 @@ import { papers, profile, siteMeta, teaching } from "../data/site";
 ---
 
 <BaseLayout title={siteMeta.title} description={siteMeta.description}>
-  <main class="page">
-    <header id="home">
+  <div class="page">
+    <aside>
+      <img src="/photo.jpg" alt={`Portrait of ${profile.name}`} width="900" height="1200" />
       <div>
         <h1>{profile.name}</h1>
-        <p class="role">{profile.role}</p>
-        <p>{profile.institution}</p>
-        <p>
-          Email: <a href={`mailto:${profile.email}`}>{profile.email}</a>
-        </p>
-        <nav>
-          <a href="#about">About</a>
-          <a href="#papers">Papers</a>
-          <a href="#teaching">Teaching</a>
-        </nav>
+        <p>{profile.role}<br />{profile.institution}</p>
+        <p><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+        <nav><a href="#about">About</a><a href="#papers">Papers</a><a href="#teaching">Teaching</a></nav>
       </div>
-      <img
-        src={profile.photo}
-        alt={`Portrait of ${profile.name}`}
-        width="200"
-        height="250"
-      />
-    </header>
-
-    <section id="about">
-      <h2>About</h2>
-      {profile.bio.map((paragraph) => <p>{paragraph}</p>)}
-    </section>
-
-    <section id="papers">
-      <h2>Selected Papers</h2>
-      {papers.map((paper) => (
-        <article>
-          <p>
-            {paper.href ? (
-              <a href={paper.href} target="_blank" rel="noopener">{paper.title}</a>
-            ) : (
-              paper.title
-            )}
-          </p>
-          <p class="meta">{paper.authors}</p>
-          {paper.venue && <p class="meta"><em>{paper.venue}</em></p>}
-          <p>{paper.insight}</p>
-        </article>
-      ))}
-    </section>
-
-    <section id="teaching">
-      <h2>Teaching</h2>
-      <p>{teaching.summary}</p>
-      {teaching.courses.map((course) => (
-        <p>
-          <strong>{course.code} {course.title}</strong>{" "}
-          <span class="meta">({course.level})</span>. {course.description}
-        </p>
-      ))}
-    </section>
-  </main>
+    </aside>
+    <main>
+      <section id="about" aria-label="About">{profile.bio.map((p) => <p>{p}</p>)}</section>
+      <section id="papers">
+        <h2>Selected Papers</h2>
+        {papers.map((p) => (
+          <article>
+            <h3>
+              {p.href ? <a href={p.href} target="_blank" rel="noopener">{p.title}</a> : p.title}
+            </h3>
+            <p>{p.insight}</p>
+            <p class="meta">{p.authors}{p.venue && <>. <em>{p.venue}</em></>}</p>
+          </article>
+        ))}
+      </section>
+      <section id="teaching">
+        <h2>Teaching</h2>
+        <p>{teaching.summary}</p>
+        {teaching.courses.map((c) => (
+          <article><h3>{c.title}</h3><p>{c.description}</p><p class="meta">{c.code}, {c.level.toLowerCase()}</p></article>
+        ))}
+      </section>
+    </main>
+  </div>
 </BaseLayout>
